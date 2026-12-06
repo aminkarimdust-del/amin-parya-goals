@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قلک و اهداف امین و پریا</title>
+
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قلک ما" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext y='.9em' x='12' font-size='68'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%236366f1'/%3E%3Ctext y='.9em' x='12' font-size='68'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E" />
+
+  <!-- برای انتشار نهایی بهتر است Tailwind را build کنید (CDN فقط برای نمونه است) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+
+  <style>
+    * { font-family: 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 15% 8%, rgba(99,102,241,.2), transparent 40%),
+                  radial-gradient(circle at 88% 18%, rgba(236,72,153,.17), transparent 42%),
+                  radial-gradient(circle at 50% 100%, rgba(16,185,129,.1), transparent 45%),
+                  #090d16;
+      background-attachment: fixed;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    /* حباب‌های رنگی متحرک پس‌زمینه */
+    .orb { position: fixed; border-radius: 9999px; filter: blur(60px); opacity: .35; z-index: -1; pointer-events: none; }
+    .orb.a { width: 220px; height: 220px; background: #6366f1; top: 18%; left: -80px; animation: drift 14s ease-in-out infinite; }
+    .orb.b { width: 200px; height: 200px; background: #ec4899; top: 55%; right: -70px; animation: drift 17s ease-in-out infinite reverse; }
+
+    button, nav { user-select: none; -webkit-user-select: none; }
+    .glass { background: rgba(15,23,42,.8); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.08); }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(30,41,59,.74), rgba(15,23,42,.94));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 14px 34px -14px rgba(0,0,0,.7);
+    }
+    input, select, textarea {
+      background: rgba(15,23,42,.85) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(148,163,184,.25) !important;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #818cf8 !important; outline: none; box-shadow: 0 0 0 3px rgba(129,140,248,.18); }
+
+    select option { background: #0f172a; color: #f8fafc; }
+    .pill { min-height: 34px; padding: .3rem .85rem; border-radius: 9999px; font-size: 11px; font-weight: 700;
+            background: rgba(30,41,59,.9); border: 1px solid rgba(148,163,184,.22); color: #cbd5e1;
+            transition: background .15s, border-color .15s, color .15s; }
+    .pill:hover { border-color: rgba(148,163,184,.45); }
+    .pill.on { background: rgba(16,185,129,.18); border-color: rgba(52,211,153,.6); color: #6ee7b7; }
+    .pill:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+
+    body.locked header, body.locked main, body.locked nav { display: none; }
+
+    .dots::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size: 14px 14px;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+              mask-image: linear-gradient(to bottom, #000, transparent);
+    }
+    .shine { position: relative; overflow: hidden; }
+    .shine::before {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent);
+      transform: skewX(-18deg); animation: sweep 5s ease-in-out infinite; pointer-events: none;
+    }
+
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+    @keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(40px,-30px) } }
+    @keyframes drop {
+      0% { transform: translateY(-4px); opacity: 0 }
+      15% { opacity: 1 }
+      65% { transform: translateY(26px); opacity: 1 }
+      100% { transform: translateY(26px); opacity: 0 }
+    }
+    @keyframes sweep { 0% { left: -60% } 55%,100% { left: 130% } }
+    @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0 } to { transform: none; opacity: 1 } }
+    @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.15) } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .9 } }
+    .float { animation: float 4s ease-in-out infinite; }
+    .coin-drop { animation: drop 2.6s ease-in infinite; }
+    .card-in { animation: pop .4s ease both; }
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+    .confetti { position: fixed; top: -14px; width: 9px; height: 14px; z-index: 70; pointer-events: none; animation: fall 2.4s ease-in forwards; border-radius: 2px; }
+    .ring-prog { transition: stroke-dashoffset .8s ease; }
+    #toast { transition: opacity .25s, transform .25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="pb-28 min-h-screen locked">
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+
+  <!-- صفحه قفل -->
+  <div id="pinScreen" class="hidden fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-6">
+    <div class="text-6xl mb-3 float">🐷</div>
+    <h2 class="text-xl font-bold mb-1">ورود به قلک امین و پریا</h2>
+    <p class="text-slate-400 text-xs mb-6">رمز عبور ۴ رقمی را وارد کنید</p>
+    <input id="pinInput" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="رمز ۴ رقمی" class="text-center text-2xl tracking-[0.9em] w-48 py-3 rounded-2xl mb-3" placeholder="••••" />
+    <button onclick="checkPin()" class="w-48 py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:opacity-90 font-bold text-sm">باز کردن قفل</button>
+    <p id="pinError" class="text-rose-400 text-xs mt-3 hidden"></p>
+  </div>
+
+  <div id="toast" class="fixed bottom-24 inset-x-0 mx-auto w-fit max-w-[90%] z-[60] px-4 py-2.5 rounded-2xl bg-slate-800 border border-white/10 text-xs opacity-0 pointer-events-none translate-y-2" role="status" aria-live="polite"></div>
+
+  <header class="sticky top-0 z-30 glass px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-2xl shadow-lg">🐷</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-extrabold text-sm sm:text-base">قلک و اهداف امین و پریا</h1>
+          <span class="px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-indigo-200">Pro</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncStatus">ذخیره محلی (آماده اتصال ابری)</span>
+        </div>
+      </div>
+    </div>
+    <button onclick="toggleActiveUser()" aria-label="تعویض کاربر فعال" class="flex items-center gap-2 ps-1.5 pe-3 py-1.5 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-xs font-bold text-indigo-200 transition">
+      <span id="activeUserAvatar" class="w-8 h-8 block"></span>
+      <span id="activeUserName">امین</span>
+      <span class="text-[10px] opacity-75">⇄</span>
+    </button>
+  </header>
+
+  <main class="max-w-xl mx-auto p-4 space-y-5">
+
+    <!-- تب قلک‌ها -->
+    <section id="tab-pots" class="space-y-4">
+      <div class="relative rounded-[28px] p-5 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 shadow-2xl overflow-hidden dots shine">
+        <span class="absolute top-5 start-[46%] text-sm twinkle" aria-hidden="true">✨</span>
+        <span class="absolute top-16 start-[30%] text-xs twinkle" style="animation-delay:1s" aria-hidden="true">⭐</span>
+        <span class="absolute top-3 end-[8%] text-xs twinkle" style="animation-delay:1.8s" aria-hidden="true">✨</span>
+
+        <div class="relative flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 text-xs text-indigo-100/90 mb-1.5">
+              <span>ارزش کل پس‌انداز مشترک</span>
+              <span id="potsCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px]">۰ قلک</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-black tracking-tight" id="totalWealthToman">۰ تومان</div>
+            <div class="text-[11px] text-indigo-100/70 mt-1">معادل تومان با نرخ‌های فعلی</div>
+          </div>
+
+          <!-- خوک قلکی -->
+          <svg viewBox="0 0 220 170" class="w-36 h-28 sm:w-44 sm:h-36 shrink-0 float" aria-hidden="true">
+            <defs>
+              <linearGradient id="pigB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fce7f3"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+              <linearGradient id="coinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+            </defs>
+            <ellipse cx="108" cy="160" rx="64" ry="7" fill="rgba(0,0,0,.28)"/>
+            <path d="M44 98 C26 92 24 74 37 72 C46 70 46 81 38 81" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+            <g class="coin-drop">
+              <circle cx="102" cy="20" r="14" fill="url(#coinG)" stroke="#b45309" stroke-width="2"/>
+              <circle cx="102" cy="20" r="9" fill="none" stroke="#b45309" stroke-width="1" opacity=".5"/>
+              <text x="102" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#92400e">$</text>
+            </g>
+            <rect x="64" y="124" width="22" height="28" rx="10" fill="#ec4899"/>
+            <rect x="124" y="124" width="22" height="28" rx="10" fill="#ec4899"/>
+            <path d="M126 54 L146 26 L158 60 Z" fill="#f472b6"/>
+            <path d="M132 54 L146 36 L152 56 Z" fill="#fb7185" opacity=".75"/>
+            <ellipse cx="102" cy="98" rx="66" ry="48" fill="url(#pigB)"/>
+            <ellipse cx="80" cy="74" rx="26" ry="10" fill="#fff" opacity=".35" transform="rotate(-18 80 74)"/>
+            <ellipse cx="164" cy="102" rx="17" ry="14" fill="#f9a8d4"/>
+            <circle cx="159" cy="102" r="2.6" fill="#be185d"/><circle cx="170" cy="102" r="2.6" fill="#be185d"/>
+            <circle cx="140" cy="86" r="4.6" fill="#1e1b4b"/><circle cx="141.6" cy="84.4" r="1.5" fill="#fff"/>
+            <circle cx="147" cy="102" r="6" fill="#fb7185" opacity=".5"/>
+            <path d="M126 112 Q136 118 146 112" fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <rect x="80" y="52" width="42" height="7" rx="3.5" fill="#9d174d"/>
+          </svg>
+        </div>
+
+        <div class="relative mt-4 h-2 rounded-full bg-black/25 overflow-hidden flex" aria-hidden="true">
+          <div id="splitA" class="bg-indigo-200 transition-all duration-700" style="width:50%"></div>
+          <div id="splitP" class="bg-pink-300 flex-1"></div>
+        </div>
+        <div class="relative grid grid-cols-2 gap-2.5 pt-3 text-xs">
+          <div class="bg-black/20 rounded-2xl p-3 flex items-center gap-2.5">
+            <span id="summaryUser1Avatar" class="w-9 h-9 block shrink-0"></span>
+            <div class="min-w-0"><div class="text-indigo-100/80 mb-0.5">سهم امین</div><div class="font-extrabold text-sm truncate" id="summaryUser1Val">۰ تومان</div></div>
+          </div>
+          <div class="bg-black/20 rounded-2xl p-3 flex items-center gap-2.5">
+            <span id="summaryUser2Avatar" class="w-9 h-9 block shrink-0"></span>
+            <div class="min-w-0"><div class="text-pink-100/80 mb-0.5">سهم پریا</div><div class="font-extrabold text-sm truncate" id="summaryUser2Val">۰ تومان</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <h2 class="font-bold text-base">قلک‌های چنددارایی</h2>
+        <button onclick="openModal('newPotModal')" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:opacity-90 text-xs font-bold flex items-center gap-1 shadow-md"><span>+</span> قلک جدید</button>
+      </div>
+      <div id="potsList" class="space-y-4"></div>
+    </section>
+
+    <section id="tab-wishlist" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-base">لیست آرزوها و خریدهای مشترک ✨</h2>
+          <p class="text-xs text-slate-400">هر نفر فقط تایید خودش را می‌زند؛ با تایید هر دو، قابل تبدیل به قلک است</p>
+        </div>
+        <button onclick="openWishModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-pink-600 to-rose-500 hover:opacity-90 text-xs font-bold shrink-0">+ آرزوی جدید</button>
+      </div>
+      <div id="wishList" class="space-y-3"></div>
+    </section>
+
+    <section id="tab-events" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-base">مناسبت‌ها و یادآورها 📅</h2>
+          <p class="text-xs text-slate-400">برنامه‌ریزی واریز منظم و روزهای ویژه</p>
+        </div>
+        <button onclick="openEventModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-500 hover:opacity-90 text-xs font-bold shrink-0">+ یادآور جدید</button>
+      </div>
+      <div id="eventsList" class="space-y-3"></div>
+    </section>
+
+    <section id="tab-insights" class="hidden space-y-4">
+      <h2 class="font-bold text-base">نمودار، دستاوردها و تاریخچه 📊</h2>
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm text-indigo-300">ترکیب دارایی‌ها (ارزش تومانی)</h3>
+          <span class="text-[11px] text-slate-400">لحظه‌ای</span>
+        </div>
+        <div class="h-56 flex items-center justify-center"><canvas id="assetChart"></canvas></div>
+      </div>
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <h3 class="font-bold text-sm text-amber-300">🏆 دستاوردهای مشترک</h3>
+        <div id="achievementsList" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+      </div>
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <h3 class="font-bold text-sm text-emerald-300">🧾 تاریخچه واریزی‌ها</h3>
+        <div id="historyList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="hidden space-y-4">
+      <h2 class="font-bold text-base">تنظیمات حرفه‌ای و اتصال دو گوشی ⚙️</h2>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="font-bold text-sm text-amber-400">💰 نرخ روز دارایی‌ها (به تومان)</h3>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><label for="rateGold" class="block text-slate-400 mb-1">طلای ۱۸ عیار (هر گرم)</label><input id="rateGold" type="text" inputmode="decimal" class="w-full p-2.5 rounded-xl" /></div>
+          <div><label for="rateSilver" class="block text-slate-400 mb-1">نقره (هر گرم)</label><input id="rateSilver" type="text" inputmode="decimal" class="w-full p-2.5 rounded-xl" /></div>
+          <div><label for="rateUsd" class="block text-slate-400 mb-1">دلار / تتر</label><input id="rateUsd" type="text" inputmode="decimal" class="w-full p-2.5 rounded-xl" /></div>
+          <div><label for="rateCoin" class="block text-slate-400 mb-1">سکه امامی</label><input id="rateCoin" type="text" inputmode="decimal" class="w-full p-2.5 rounded-xl" /></div>
+        </div>
+        <button onclick="saveRates()" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold">ذخیره و اعمال نرخ‌ها</button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="font-bold text-sm text-indigo-400">☁️ اتصال هم‌زمان دو گوشی (Firebase)</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">آدرس Realtime Database و یک کد اتاق طولانی و تصادفی را در هر دو گوشی وارد کنید. داده‌ها ادغام می‌شوند و تغییرات هیچ‌کدام از دو نفر پاک نمی‌شود. کد اتاق مثل رمز است؛ آن را حدس‌زدنی نگذارید.</p>
+        <div class="space-y-2 text-xs">
+          <div><label for="fbUrl" class="block text-slate-400 mb-1">لینک Firebase Realtime Database</label><input id="fbUrl" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full p-2.5 rounded-xl text-left" dir="ltr" /></div>
+          <div>
+            <label for="fbRoom" class="block text-slate-400 mb-1">کد اتاق مشترک (۸ تا ۶۴ حرف انگلیسی/عدد)</label>
+            <div class="flex gap-2">
+              <input id="fbRoom" type="text" placeholder="کد تصادفی" class="flex-1 p-2.5 rounded-xl text-left" dir="ltr" />
+              <button onclick="genRoom()" class="px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">ساخت کد</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="saveCloudConfig()" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">اتصال و همگام‌سازی</button>
+          <button onclick="disconnectCloud()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs">قطع اتصال</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="font-bold text-sm text-emerald-400">🔐 امنیت و پشتیبان‌گیری</h3>
+        <div class="flex gap-2">
+          <input id="newPinInput" type="password" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="رمز ۴ رقمی (خالی = بدون رمز)" class="flex-1 p-2.5 rounded-xl text-xs" />
+          <button onclick="savePin()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">ثبت رمز</button>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">قفل فقط جلوی دید دیگران روی همین گوشی را می‌گیرد و رمزنگاری داده نیست.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="exportBackup()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs">📥 دانلود بکاپ JSON</button>
+          <label class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-center cursor-pointer">
+            📤 بازیابی بکاپ
+            <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-0 inset-x-0 glass border-t border-white/10 px-2 py-2 flex justify-around items-center z-30">
+    <button onclick="switchTab('pots')" id="nav-pots" class="flex flex-col items-center gap-0.5 text-[11px]"><span class="text-lg">🏺</span><span>قلک‌ها</span></button>
+    <button onclick="switchTab('wishlist')" id="nav-wishlist" class="flex flex-col items-center gap-0.5 text-[11px]"><span class="text-lg">✨</span><span>آرزوها</span></button>
+    <button onclick="switchTab('events')" id="nav-events" class="flex flex-col items-center gap-0.5 text-[11px]"><span class="text-lg">📅</span><span>یادآورها</span></button>
+    <button onclick="switchTab('insights')" id="nav-insights" class="flex flex-col items-center gap-0.5 text-[11px]"><span class="text-lg">📊</span><span>آمار</span></button>
+    <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center gap-0.5 text-[11px]"><span class="text-lg">⚙️</span><span>تنظیمات</span></button>
+  </nav>
+
+  <!-- مودال‌ها -->
+  <div id="newPotModal" class="modal hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sm">ساخت قلک هدف جدید 🎯</h3><button onclick="closeModal('newPotModal')" aria-label="بستن" class="text-slate-400 text-xl">✕</button></div>
+      <div class="space-y-3 text-xs">
+        <input id="potTitle" type="text" maxlength="60" placeholder="نام هدف (مثلاً: سفر شمال، ماشین، خانه، حلقه...)" class="w-full p-3 rounded-xl" />
+        <p class="text-[11px] text-slate-500 -mt-1">برای قلک تومانی، تصویر بر اساس نام هدف انتخاب می‌شود (سفر، ماشین، خانه، جشن...).</p>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="potAsset" class="p-3 rounded-xl">
+            <option value="toman">تومان</option>
+            <option value="gold">طلای ۱۸ عیار (گرم)</option>
+            <option value="silver">نقره (گرم)</option>
+            <option value="usd">دلار / تتر</option>
+            <option value="coin">سکه امامی</option>
+          </select>
+          <input id="potTarget" type="text" inputmode="decimal" placeholder="مقدار هدف" class="p-3 rounded-xl" />
+        </div>
+        <input id="potIcon" type="text" placeholder="ایموجی (مثلاً 👑 ✈️ 💍 🚗)" value="🎯" class="w-full p-3 rounded-xl" />
+      </div>
+      <button onclick="createPot()" class="w-full py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:opacity-90 font-bold text-sm">ایجاد قلک</button>
+    </div>
+  </div>
+
+  <div id="editPotModal" class="modal hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sm">ویرایش قلک ✏️</h3><button onclick="closeModal('editPotModal')" aria-label="بستن" class="text-slate-400 text-xl">✕</button></div>
+      <div class="space-y-3 text-xs">
+        <input id="editPotTitle" type="text" maxlength="60" placeholder="نام هدف" class="w-full p-3 rounded-xl" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="editPotTarget" type="text" inputmode="decimal" placeholder="مقدار هدف" class="p-3 rounded-xl" />
+          <input id="editPotIcon" type="text" placeholder="ایموجی" class="p-3 rounded-xl" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="saveEditPot()" class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm">ذخیره</button>
+        <button onclick="deleteEditedPot()" class="py-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 font-bold text-sm">حذف قلک</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="depositModal" class="modal hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sm" id="depositPotTitle">واریز به قلک</h3><button onclick="closeModal('depositModal')" aria-label="بستن" class="text-slate-400 text-xl">✕</button></div>
+      <div class="space-y-3 text-xs">
+        <div class="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 flex items-center gap-2">ثبت‌کننده فعلی: <span id="depositUserAvatar" class="w-6 h-6 block"></span><strong id="depositUserLabel">امین</strong></div>
+        <input id="depositAmount" type="text" inputmode="decimal" placeholder="مقدار واریزی" class="w-full p-3 rounded-xl" />
+        <input id="depositNote" type="text" maxlength="120" placeholder="یادداشت انگیزشی یا توضیح کوتاه" class="w-full p-3 rounded-xl" />
+      </div>
+      <button onclick="submitDeposit()" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-500 hover:opacity-90 font-bold text-sm">ثبت واریز</button>
+    </div>
+  </div>
+
+  <div id="newWishModal" class="modal hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center"><h3 id="wishModalTitle" class="font-bold text-sm">ثبت آرزوی جدید ✨</h3><button onclick="closeModal('newWishModal')" aria-label="بستن" class="text-slate-400 text-xl">✕</button></div>
+      <div class="space-y-3 text-xs">
+        <div class="flex gap-2">
+          <input id="wishIcon" type="text" placeholder="✨" aria-label="ایموجی آرزو" class="w-14 shrink-0 p-3 rounded-xl text-center text-xl" />
+          <input id="wishTitle" type="text" maxlength="80" placeholder="عنوان آرزو یا خرید (سفر، ماشین، خانه...)" class="flex-1 min-w-0 p-3 rounded-xl" />
+        </div>
+        <p class="text-[11px] text-slate-500 -mt-1">ایموجی دلخواه را در کادر کوچک بنویسید؛ اگر خالی بماند ✨ گذاشته می‌شود.</p>
+        <input id="wishCost" type="text" inputmode="decimal" placeholder="تخمین هزینه (تومان)" class="w-full p-3 rounded-xl" />
+      </div>
+      <button id="wishSaveBtn" onclick="saveWish()" class="w-full py-3 rounded-xl bg-gradient-to-l from-pink-600 to-rose-500 hover:opacity-90 font-bold text-sm">افزودن به لیست</button>
+    </div>
+  </div>
+
+  <div id="newEventModal" class="modal hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center"><h3 id="eventModalTitle" class="font-bold text-sm">ثبت یادآور یا مناسبت 📅</h3><button onclick="closeModal('newEventModal')" aria-label="بستن" class="text-slate-400 text-xl">✕</button></div>
+      <div class="space-y-4 text-xs">
+        <div class="space-y-2">
+          <div class="flex gap-2">
+            <input id="eventIcon" type="text" placeholder="🔔" aria-label="ایموجی یادآور" class="w-14 shrink-0 p-3 rounded-xl text-center text-xl" />
+            <input id="eventTitle" type="text" maxlength="80" placeholder="عنوان یادآور (مثلاً: واریز ماهانه)" class="flex-1 min-w-0 p-3 rounded-xl" />
+          </div>
+          <p id="eventLegacyHint" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-slate-300">📅 تاریخ (شمسی)</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-act="evQuick" data-k="today" class="pill">امروز</button>
+            <button type="button" data-act="evQuick" data-k="tomorrow" class="pill">فردا</button>
+            <button type="button" data-act="evQuick" data-k="week" class="pill">یک هفته دیگر</button>
+            <button type="button" data-act="evQuick" data-k="month" class="pill">یک ماه دیگر</button>
+          </div>
+          <div class="grid gap-2" style="grid-template-columns:1fr 1.7fr 1.2fr">
+            <select id="evDay" aria-label="روز" class="p-3 rounded-xl"></select>
+            <select id="evMonth" aria-label="ماه" class="p-3 rounded-xl"></select>
+            <select id="evYear" aria-label="سال" class="p-3 rounded-xl"></select>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-2" aria-live="polite">
+            <span id="evPreviewDate" class="font-bold text-emerald-300"></span>
+            <span id="evPreviewRel" class="text-[11px] text-emerald-200/80 shrink-0"></span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-slate-300">🔁 تکرار</div>
+          <div id="evRepeatChips" class="flex flex-wrap gap-1.5">
+            <button type="button" data-act="evRepeat" data-v="none" class="pill">یک‌بار</button>
+            <button type="button" data-act="evRepeat" data-v="daily" class="pill">هر روز</button>
+            <button type="button" data-act="evRepeat" data-v="weekly" class="pill">هر هفته</button>
+            <button type="button" data-act="evRepeat" data-v="monthly" class="pill">هر ماه</button>
+            <button type="button" data-act="evRepeat" data-v="yearly" class="pill">هر سال</button>
+          </div>
+          <p id="evRepeatHint" class="text-[11px] text-slate-400 leading-relaxed"></p>
+        </div>
+      </div>
+      <button id="eventSaveBtn" onclick="saveEvent()" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-500 hover:opacity-90 font-bold text-sm">ثبت یادآور</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden fixed inset-0 z-[55] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-4">
+      <p id="confirmText" class="text-sm leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="confirmYes" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 font-bold text-sm">بله</button>
+        <button onclick="closeModal('confirmModal')" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ---------- ثابت‌ها و ابزارها ---------- */
+    const KEY = 'amin_parya_pro_v2';
+    const OLD_KEY = 'amin_parya_pro_v1';
+    const DEFAULT_RATES = { toman: 1, gold: 4500000, silver: 65000, usd: 70000, coin: 52000000 };
+    const ASSET_META = {
+      toman:  { label: 'تومان',        unit: 'تومان', color: '#10b981' },
+      gold:   { label: 'طلای ۱۸ عیار', unit: 'گرم',   color: '#f59e0b' },
+      silver: { label: 'نقره',          unit: 'گرم',   color: '#94a3b8' },
+      usd:    { label: 'دلار / تتر',    unit: 'دلار',  color: '#06b6d4' },
+      coin:   { label: 'سکه امامی',     unit: 'سکه',   color: '#eab308' }
+    };
+    const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESC[c]);
+    const $ = id => document.getElementById(id);
+    const fa = n => Number(n || 0).toLocaleString('fa-IR', { maximumFractionDigits: 3 });
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const str = (v, max = 200) => String(v ?? '').slice(0, max);
+    const cid = v => (String(v ?? '').replace(/[^\w-]/g, '').slice(0, 48)) || uid();
+    const toArr = x => Array.isArray(x) ? x : (x && typeof x === 'object' ? Object.values(x) : []);
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function normDigits(s) {
+      return String(s ?? '')
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/٫/g, '.')
+        .replace(/[,،٬\s]/g, '');
+    }
+    function num(v) { const n = parseFloat(normDigits(v)); return Number.isFinite(n) ? n : NaN; }
+
+    /* ---------- ایموجی دلخواه (یک یا دو ایموجی کامل، حتی ترکیبی مثل 👨‍👩‍👧) ---------- */
+    const segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    function takeEmoji(v, fallback) {
+      const s = String(v ?? '').trim();
+      if (!s) return fallback;
+      const parts = segmenter ? [...segmenter.segment(s)].map(x => x.segment) : Array.from(s);
+      return str(parts.slice(0, 2).join(''), 32) || fallback;
+    }
+
+    /* ---------- تقویم شمسی (بدون کتابخانه؛ با Intl تست‌شده) ---------- */
+    const idiv = (a, b) => ~~(a / b);
+    const imod = (a, b) => a - ~~(a / b) * b;
+    const J_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    function jalCal(jy, withoutLeap) {
+      const bl = J_BREAKS.length, gy = jy + 621;
+      let leapJ = -14, jp = J_BREAKS[0], jm, jump, leap, leapG, march, n, i;
+      if (jy < jp || jy >= J_BREAKS[bl - 1]) throw new Error('bad jalali year');
+      for (i = 1; i < bl; i++) {
+        jm = J_BREAKS[i]; jump = jm - jp;
+        if (jy < jm) break;
+        leapJ += idiv(jump, 33) * 8 + idiv(imod(jump, 33), 4);
+        jp = jm;
+      }
+      n = jy - jp;
+      leapJ += idiv(n, 33) * 8 + idiv(imod(n, 33) + 3, 4);
+      if (imod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+      leapG = idiv(gy, 4) - idiv((idiv(gy, 100) + 1) * 3, 4) - 150;
+      march = 20 + leapJ - leapG;
+      if (withoutLeap) return { gy, march };
+      if (jump - n < 6) n = n - jump + idiv(jump + 4, 33) * 33;
+      leap = imod(imod(n + 1, 33) - 1, 4);
+      if (leap === -1) leap = 4;
+      return { leap, gy, march };
+    }
+    function g2d(gy, gm, gd) {
+      const d = idiv((gy + idiv(gm - 8, 6) + 100100) * 1461, 4) + idiv(153 * imod(gm + 9, 12) + 2, 5) + gd - 34840408;
+      return d - idiv(idiv(gy + 100100 + idiv(gm - 8, 6), 100) * 3, 4) + 752;
+    }
+    function d2g(jdn) {
+      let j = 4 * jdn + 139361631;
+      j += idiv(idiv(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+      const i = idiv(imod(j, 1461), 4) * 5 + 308;
+      const gd = idiv(imod(i, 153), 5) + 1, gm = imod(idiv(i, 153), 12) + 1;
+      return { gy: idiv(j, 1461) - 100100 + idiv(8 - gm, 6), gm, gd };
+    }
+    function j2d(jy, jm, jd) {
+      const r = jalCal(jy, true);
+      return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - idiv(jm, 7) * (jm - 7) + jd - 1;
+    }
+    function d2j(jdn) {
+      const gy = d2g(jdn).gy;
+      let jy = gy - 621;
+      const r = jalCal(jy, false), jdn1f = g2d(gy, 3, r.march);
+      let k = jdn - jdn1f;
+      if (k >= 0) {
+        if (k <= 185) return { jy, jm: 1 + idiv(k, 31), jd: imod(k, 31) + 1 };
+        k -= 186;
+      } else { jy -= 1; k += 179; if (r.leap === 1) k += 1; }
+      return { jy, jm: 7 + idiv(k, 30), jd: imod(k, 30) + 1 };
+    }
+    const jMonthLen = (jy, jm) => jm <= 6 ? 31 : jm <= 11 ? 30 : (jalCal(jy, false).leap === 0 ? 30 : 29);
+
+    const J_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+    const WEEKDAYS = ['یکشنبه', 'دوشنبه', 'سه\u200cشنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+    const REPEATS = { none: 'یک\u200cبار', daily: 'هر روز', weekly: 'هر هفته', monthly: 'هر ماه', yearly: 'هر سال' };
+    const faD = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    const todayG = () => { const n = new Date(); return { gy: n.getFullYear(), gm: n.getMonth() + 1, gd: n.getDate() }; };
+    const todayJdn = () => { const t = todayG(); return g2d(t.gy, t.gm, t.gd); };
+    const isoOf = ({ gy, gm, gd }) => `${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
+    function parseIso(s) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+      if (!m) return null;
+      const gy = +m[1], gm = +m[2], gd = +m[3];
+      if (gy < 1900 || gy > 2200) return null;
+      const t = new Date(Date.UTC(gy, gm - 1, gd));
+      return (t.getUTCFullYear() === gy && t.getUTCMonth() === gm - 1 && t.getUTCDate() === gd) ? { gy, gm, gd } : null;
+    }
+    const weekdayOf = jdn => { const g = d2g(jdn); return new Date(Date.UTC(g.gy, g.gm - 1, g.gd)).getUTCDay(); };
+    function fmtJdn(jdn) {
+      const j = d2j(jdn);
+      return `${WEEKDAYS[weekdayOf(jdn)]} ${faD(j.jd)} ${J_MONTHS[j.jm - 1]} ${faD(j.jy)}`;
+    }
+    function daysLabel(diff) {
+      return diff === 0 ? 'امروز' : diff === 1 ? 'فردا' : diff === 2 ? 'پس\u200cفردا' : `${faD(diff)} روز دیگر`;
+    }
+    /* نوبت بعدی یادآور (به‌صورت شماره‌روز) — ماهانه و سالانه بر اساس ماه شمسی */
+    function nextOcc(ev) {
+      const s = parseIso(ev.date); if (!s) return null;
+      const startN = g2d(s.gy, s.gm, s.gd), from = Math.max(todayJdn(), startN);
+      if (ev.repeat === 'daily') return from;
+      if (ev.repeat === 'weekly') return from + (((startN - from) % 7) + 7) % 7;
+      if (ev.repeat === 'monthly' || ev.repeat === 'yearly') {
+        const js = d2j(startN), jf = d2j(from);
+        let jy = jf.jy, jm = ev.repeat === 'monthly' ? jf.jm : js.jm;
+        for (let i = 0; i < 40; i++) {
+          const c = j2d(jy, jm, Math.min(js.jd, jMonthLen(jy, jm)));
+          if (c >= from) return c;
+          if (ev.repeat === 'monthly') { jm++; if (jm > 12) { jm = 1; jy++; } } else jy++;
+        }
+      }
+      return startN;
+    }
+    function repeatText(ev) {
+      const s = parseIso(ev.date);
+      if (!s || ev.repeat === 'none') return REPEATS[ev.repeat] || '';
+      const n = g2d(s.gy, s.gm, s.gd), j = d2j(n);
+      if (ev.repeat === 'weekly') return `هر هفته، ${WEEKDAYS[weekdayOf(n)]}\u200cها`;
+      if (ev.repeat === 'monthly') return `هر ماه، روز ${faD(j.jd)}ام`;
+      if (ev.repeat === 'yearly') return `هر سال، ${faD(j.jd)} ${J_MONTHS[j.jm - 1]}`;
+      return REPEATS.daily;
+    }
+
+    /* ---------- تصویرسازی‌های SVG (کاملاً داخل فایل، بدون نیاز به اینترنت) ---------- */
+    const spark = (x, y, s, o = .85) =>
+      `<path d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z" fill="#fff" opacity="${o}"/>`;
+    const bar = (x, y, w, h, top, mid, bot) =>
+      `<polygon points="${x},${y + h} ${x + w},${y + h} ${x + w - 4},${y + h + 7} ${x + 4},${y + h + 7}" fill="${bot}"/>` +
+      `<polygon points="${x + 10},${y} ${x + w - 10},${y} ${x + w},${y + h} ${x},${y + h}" fill="${mid}"/>` +
+      `<polygon points="${x + 10},${y} ${x + w - 10},${y} ${x + w - 15},${y + h * .4} ${x + 15},${y + h * .4}" fill="${top}"/>`;
+    const SC = (id, c1, c2, inner) =>
+      `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" aria-hidden="true">` +
+      `<defs><linearGradient id="cv-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>` +
+      `<rect width="400" height="130" fill="url(#cv-${id})"/>${inner}</svg>`;
+    const bars = (t, m, b) =>
+      bar(124, 80, 86, 30, t, m, b) + bar(214, 80, 86, 30, t, m, b) + bar(169, 50, 86, 30, t, m, b);
+
+    const SCENES = {
+      gold: () => SC('gold', '#78350f', '#f59e0b',
+        `<circle cx="340" cy="30" r="46" fill="#fde68a" opacity=".18"/>` + bars('#fef3c7', '#fbbf24', '#b45309') + spark(110, 44, 9) + spark(320, 70, 7) + spark(92, 92, 5, .6)),
+      silver: () => SC('silver', '#0f172a', '#64748b',
+        `<circle cx="60" cy="30" r="46" fill="#e2e8f0" opacity=".12"/>` + bars('#f8fafc', '#cbd5e1', '#64748b') + spark(118, 40, 9) + spark(310, 60, 7) + spark(330, 100, 5, .6)),
+      usd: () => SC('usd', '#064e3b', '#0891b2',
+        `<g transform="rotate(-9 200 70)"><rect x="118" y="30" width="154" height="78" rx="9" fill="#a7f3d0" stroke="#065f46" stroke-width="3"/><rect x="128" y="40" width="134" height="58" rx="5" fill="none" stroke="#047857" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="195" cy="69" r="22" fill="#34d399" stroke="#065f46" stroke-width="3"/><text x="195" y="79" text-anchor="middle" font-size="28" font-weight="900" fill="#065f46">$</text></g>` +
+        `<circle cx="292" cy="84" r="26" fill="#fde68a" stroke="#b45309" stroke-width="3"/><circle cx="292" cy="84" r="18" fill="none" stroke="#b45309" stroke-width="1.5" opacity=".6"/><text x="292" y="94" text-anchor="middle" font-size="26" font-weight="900" fill="#92400e">$</text>` + spark(100, 40, 8) + spark(340, 36, 6)),
+      coin: () => {
+        let st = '';
+        for (let i = 0; i < 6; i++) { const y = 108 - i * 9; st += `<ellipse cx="170" cy="${y + 6}" rx="46" ry="13" fill="#a16207"/><ellipse cx="170" cy="${y}" rx="46" ry="13" fill="${i % 2 ? '#fde047' : '#facc15'}" stroke="#ca8a04" stroke-width="1.5"/>`; }
+        return SC('coin', '#713f12', '#eab308',
+          st + `<circle cx="276" cy="68" r="32" fill="#fde047" stroke="#a16207" stroke-width="4"/><circle cx="276" cy="68" r="23" fill="none" stroke="#a16207" stroke-width="2" opacity=".6"/><path d="M276 50 L281 63 L295 64 L284 73 L288 87 L276 79 L264 87 L268 73 L257 64 L271 63Z" fill="#ca8a04"/>` + spark(100, 38, 9) + spark(340, 40, 7));
+      },
+      toman: () => SC('toman', '#064e3b', '#10b981',
+        [[-12, 150, 56], [6, 142, 48], [-3, 134, 40]].map(([r, x, y], i) =>
+          `<g transform="rotate(${r} 200 70)"><rect x="${x}" y="${y}" width="124" height="60" rx="8" fill="${['#bbf7d0', '#86efac', '#a7f3d0'][i]}" stroke="#065f46" stroke-width="2.5"/></g>`).join('') +
+        `<g transform="rotate(-3 200 70)"><circle cx="212" cy="94" r="17" fill="#34d399" stroke="#065f46" stroke-width="2.5"/><text x="212" y="100" text-anchor="middle" font-size="16" font-weight="900" fill="#065f46">ت</text><rect x="164" y="82" width="26" height="5" rx="2.5" fill="#059669"/><rect x="164" y="93" width="18" height="5" rx="2.5" fill="#059669"/></g>` +
+        spark(108, 40, 8) + spark(320, 60, 7) + spark(330, 100, 5, .6)),
+      travel: () => SC('travel', '#0284c7', '#fde68a',
+        `<circle cx="310" cy="38" r="22" fill="#fde047"/><circle cx="310" cy="38" r="34" fill="#fde047" opacity=".25"/>` +
+        `<polygon points="0,130 80,56 138,104 224,34 330,130" fill="#0c4a6e"/><polygon points="224,34 205,58 216,54 224,64 233,53 244,58" fill="#f0f9ff"/>` +
+        `<polygon points="150,130 250,76 330,112 400,70 400,130" fill="#075985"/>` +
+        `<ellipse cx="70" cy="30" rx="26" ry="9" fill="#fff" opacity=".85"/><ellipse cx="92" cy="25" rx="18" ry="8" fill="#fff" opacity=".85"/>` +
+        `<g transform="translate(150 22) rotate(-12)"><path d="M0 8 L26 8 L34 4 L38 4 L34 10 L38 16 L34 16 L26 12 L0 12Z" fill="#fff"/><path d="M12 8 L6 -2 L10 -2 L20 8Z M12 12 L6 22 L10 22 L20 12Z" fill="#e2e8f0"/></g>`),
+      car: () => SC('car', '#312e81', '#f472b6',
+        spark(60, 30, 7) + spark(330, 24, 9) + spark(250, 40, 5, .6) +
+        `<rect y="106" width="400" height="24" fill="#1e1b4b"/><g fill="#fde68a" opacity=".85"><rect x="20" y="117" width="34" height="4" rx="2"/><rect x="110" y="117" width="34" height="4" rx="2"/><rect x="290" y="117" width="34" height="4" rx="2"/><rect x="370" y="117" width="34" height="4" rx="2"/></g>` +
+        `<g transform="translate(138 52)"><path d="M0 44 L8 24 Q12 12 28 12 L84 12 Q98 12 104 26 L118 32 Q126 34 126 44 L126 52 L0 52Z" fill="#fb7185"/><path d="M26 16 L80 16 L94 30 L14 30Z" fill="#bae6fd"/><rect x="52" y="16" width="3" height="14" fill="#fb7185"/><circle cx="30" cy="52" r="13" fill="#0f172a"/><circle cx="30" cy="52" r="5" fill="#94a3b8"/><circle cx="98" cy="52" r="13" fill="#0f172a"/><circle cx="98" cy="52" r="5" fill="#94a3b8"/><rect x="118" y="36" width="9" height="6" rx="2" fill="#fde047"/></g>`),
+      home: () => SC('home', '#38bdf8', '#bbf7d0',
+        `<circle cx="338" cy="30" r="18" fill="#fde047"/><ellipse cx="80" cy="34" rx="28" ry="10" fill="#fff" opacity=".9"/><ellipse cx="104" cy="28" rx="18" ry="8" fill="#fff" opacity=".9"/>` +
+        `<rect y="106" width="400" height="24" fill="#4ade80"/>` +
+        `<rect x="156" y="62" width="96" height="48" fill="#fde68a"/><polygon points="146,64 204,24 262,64" fill="#ef4444"/><rect x="194" y="80" width="22" height="30" rx="2" fill="#92400e"/><circle cx="211" cy="96" r="1.8" fill="#fde68a"/><rect x="166" y="74" width="18" height="16" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/><rect x="226" y="74" width="18" height="16" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>` +
+        `<rect x="296" y="84" width="8" height="26" fill="#78350f"/><circle cx="300" cy="74" r="20" fill="#16a34a"/><circle cx="290" cy="82" r="12" fill="#22c55e"/>`),
+      ring: () => SC('ring', '#4c1d95', '#be185d',
+        spark(90, 36, 9) + spark(320, 50, 8) + spark(130, 100, 5, .6) + spark(290, 100, 6, .7) +
+        `<circle cx="200" cy="80" r="30" fill="none" stroke="#fde68a" stroke-width="9"/><circle cx="200" cy="80" r="30" fill="none" stroke="#f59e0b" stroke-width="2" opacity=".6"/>` +
+        `<polygon points="200,26 216,44 200,60 184,44" fill="#a5f3fc" stroke="#fff" stroke-width="2"/><polygon points="200,26 208,44 200,60 192,44" fill="#67e8f9" opacity=".8"/>` +
+        `<text x="116" y="70" font-size="20" fill="#fda4af">♥</text><text x="272" y="96" font-size="16" fill="#fda4af">♥</text>`),
+      gift: () => SC('gift', '#9d174d', '#f97316',
+        spark(100, 36, 8) + spark(310, 46, 9) + spark(260, 100, 5, .6) + spark(120, 96, 5, .6) +
+        `<rect x="158" y="70" width="84" height="44" rx="6" fill="#fde047"/><rect x="150" y="54" width="100" height="22" rx="6" fill="#facc15"/><rect x="194" y="54" width="12" height="60" fill="#ef4444"/>` +
+        `<path d="M200 54 C176 20 144 40 174 54Z M200 54 C224 20 256 40 226 54Z" fill="#ef4444"/><circle cx="200" cy="54" r="7" fill="#dc2626"/>`)
+    };
+    const SCENE_KEYS = [
+      [/سفر|شمال|مسافرت|تور|کیش|دریا|ترکیه|ویلا|تعطیلات|جنگل|کوه/, 'travel'],
+      [/ماشین|خودرو|موتور/, 'car'],
+      [/خانه|خونه|منزل|آپارتمان|مسکن|اجاره|وام|پیش‌پرداخت/, 'home'],
+      [/عروسی|ازدواج|حلقه|جشن|عقد|سالگرد|مراسم|تولد/, 'ring']
+    ];
+    function sceneFor(asset, title, fallback) {
+      if (asset && asset !== 'toman' && SCENES[asset]) return SCENES[asset]();
+      for (const [re, k] of SCENE_KEYS) if (re.test(title || '')) return SCENES[k]();
+      return SCENES[fallback || 'toman']();
+    }
+
+    function avatar(user, cls) {
+      const a = user === 'amin';
+      const body = a
+        ? `<defs><linearGradient id="avA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+           <circle cx="32" cy="32" r="32" fill="url(#avA)"/>
+           <path d="M10 64 C10 48 21 44 32 44 C43 44 54 48 54 64Z" fill="#1e293b"/>
+           <rect x="28" y="38" width="8" height="10" rx="3" fill="#e8a97e"/>
+           <circle cx="32" cy="28" r="13" fill="#f6c9a0"/>
+           <path d="M18 28 C16 14 25 9 33 9 C42 9 49 15 46 28 C44 22 38 19 32 19 C26 19 21 22 18 28Z" fill="#1f2937"/>
+           <circle cx="27" cy="30" r="1.7" fill="#1f2937"/><circle cx="37" cy="30" r="1.7" fill="#1f2937"/>
+           <path d="M27 35 Q32 39 37 35" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
+           <path d="M20 33 C21 40 26 43 32 43 C38 43 43 40 44 33 C42 38 38 40 32 40 C26 40 22 38 20 33Z" fill="#1f2937" opacity=".85"/>`
+        : `<defs><linearGradient id="avP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+           <circle cx="32" cy="32" r="32" fill="url(#avP)"/>
+           <path d="M15 32 C12 12 26 6 33 6 C43 6 54 13 49 34 C50 44 48 52 46 56 L18 56 C16 50 14 42 15 32Z" fill="#6b2d1a"/>
+           <path d="M10 64 C10 50 21 46 32 46 C43 46 54 50 54 64Z" fill="#fdf2f8"/>
+           <rect x="28" y="38" width="8" height="10" rx="3" fill="#e8a97e"/>
+           <circle cx="32" cy="29" r="13" fill="#f9d2b0"/>
+           <path d="M18 29 C17 15 26 11 33 11 C42 11 48 17 46 29 C42 22 36 19 30 20 C25 21 20 24 18 29Z" fill="#6b2d1a"/>
+           <circle cx="27" cy="31" r="1.7" fill="#3b1d12"/><circle cx="37" cy="31" r="1.7" fill="#3b1d12"/>
+           <circle cx="23.5" cy="35" r="2.6" fill="#fb7185" opacity=".45"/><circle cx="40.5" cy="35" r="2.6" fill="#fb7185" opacity=".45"/>
+           <path d="M28 36 Q32 40 36 36" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/>`;
+      return `<svg viewBox="0 0 64 64" class="${cls} rounded-full ring-2 ring-white/30 shrink-0" aria-hidden="true">${body}</svg>`;
+    }
+
+    /* ---------- وضعیت ---------- */
+    let state = {
+      activeUser: 'amin', pinHash: '', pinSalt: '',
+      cloud: { url: '', room: '' },
+      pots: [], wishes: [], events: [],
+      rates: { ...DEFAULT_RATES }, ratesAt: 0,
+      deleted: {}
+    };
+    let currentTab = 'pots';
+    let selectedPotId = null;
+    let editingPotId = null;
+    let chartInstance = null;
+    let assetTotals = {};
+
+    /* ---------- پاک‌سازی و اعتبارسنجی داده ---------- */
+    function normDeposit(d) {
+      const amount = Number(d?.amount);
+      if (!d || !Number.isFinite(amount) || amount <= 0) return null;
+      const date = Number(d.date) || 0;
+      const user = d.user === 'parya' ? 'parya' : 'amin';
+      return { id: d.id ? cid(d.id) : cid(`d${date}_${user}_${amount}`), user, amount, note: str(d.note, 120), date };
+    }
+    function normPot(p) {
+      if (!p || typeof p !== 'object') return null;
+      const target = Number(p.target);
+      return {
+        id: cid(p.id), title: str(p.title, 60) || 'بدون نام',
+        asset: ASSET_META[p.asset] ? p.asset : 'toman',
+        target: Number.isFinite(target) && target > 0 ? target : 1,
+        icon: str(Array.from(String(p.icon || '🎯')).slice(0, 2).join(''), 8) || '🎯',
+        createdAt: Number(p.createdAt) || Number(p.id) || 0,
+        updatedAt: Number(p.updatedAt) || 0,
+        deposits: toArr(p.deposits).map(normDeposit).filter(Boolean)
+      };
+    }
+    function normWish(w) {
+      if (!w || typeof w !== 'object') return null;
+      const cost = Number(w.cost);
+      return {
+        id: cid(w.id), title: str(w.title, 80) || 'بدون عنوان',
+        cost: Number.isFinite(cost) && cost > 0 ? cost : 0,
+        icon: takeEmoji(w.icon, '✨'),
+        aminOk: !!w.aminOk, paryaOk: !!w.paryaOk,
+        createdAt: Number(w.createdAt) || Number(w.id) || 0,
+        updatedAt: Number(w.updatedAt) || 0
+      };
+    }
+    function normEvent(e) {
+      if (!e || typeof e !== 'object') return null;
+      const d = parseIso(e.date);
+      return {
+        id: cid(e.id), title: str(e.title, 80) || 'بدون عنوان',
+        icon: takeEmoji(e.icon, '🔔'),
+        date: d ? isoOf(d) : '',
+        repeat: REPEATS[e.repeat] ? e.repeat : 'none',
+        legacy: d ? '' : str(e.legacy ?? e.date, 60),
+        createdAt: Number(e.createdAt) || Number(e.id) || 0, updatedAt: Number(e.updatedAt) || 0
+      };
+    }
+    function normRates(r) {
+      const out = { ...DEFAULT_RATES };
+      ['gold', 'silver', 'usd', 'coin'].forEach(k => { const v = Number(r?.[k]); if (Number.isFinite(v) && v > 0) out[k] = v; });
+      return out;
+    }
+    function normDeleted(d) {
+      const out = {};
+      if (d && typeof d === 'object') {
+        Object.keys(d).forEach(k => { if (/^(pot|dep|wish|ev):[\w-]+$/.test(k) && Number.isFinite(Number(d[k]))) out[k] = Number(d[k]); });
+      }
+      return out;
+    }
+    function normSynced(raw) {
+      return {
+        pots: toArr(raw?.pots).map(normPot).filter(Boolean),
+        wishes: toArr(raw?.wishes).map(normWish).filter(Boolean),
+        events: toArr(raw?.events).map(normEvent).filter(Boolean),
+        rates: normRates(raw?.rates),
+        ratesAt: Number(raw?.ratesAt) || 0,
+        deleted: normDeleted(raw?.deleted)
+      };
+    }
+    const getSynced = () => ({ pots: state.pots, wishes: state.wishes, events: state.events, rates: state.rates, ratesAt: state.ratesAt, deleted: state.deleted });
+    const signature = () => JSON.stringify(getSynced());
+
+    /* ---------- ادغام دو نسخه (برای همگام‌سازی) ---------- */
+    function mergeSynced(a, b) {
+      const deleted = { ...a.deleted };
+      Object.keys(b.deleted).forEach(k => { deleted[k] = Math.max(deleted[k] || 0, b.deleted[k]); });
+      const newer = (x, y) => ((y.updatedAt || 0) > (x.updatedAt || 0) ? y : x);
+      const byOrder = (x, y) => (x.createdAt - y.createdAt) || (x.id < y.id ? -1 : 1);
+
+      const pm = new Map();
+      [...a.pots, ...b.pots].forEach(p => {
+        if (deleted['pot:' + p.id]) return;
+        const ex = pm.get(p.id);
+        if (!ex) { pm.set(p.id, { ...p, deposits: [...p.deposits] }); return; }
+        const dm = new Map();
+        [...ex.deposits, ...p.deposits].forEach(d => dm.set(d.id, d));
+        pm.set(p.id, { ...newer(ex, p), deposits: [...dm.values()] });
+      });
+      const pots = [...pm.values()].sort(byOrder).map(p => ({
+        ...p, deposits: p.deposits.filter(d => !deleted['dep:' + d.id]).sort((x, y) => x.date - y.date)
+      }));
+
+      const mergeById = (la, lb, prefix) => {
+        const m = new Map();
+        [...la, ...lb].forEach(it => {
+          if (deleted[prefix + it.id]) return;
+          const ex = m.get(it.id);
+          m.set(it.id, ex ? newer(ex, it) : it);
+        });
+        return [...m.values()].sort(byOrder);
+      };
+
+      const useB = b.ratesAt > a.ratesAt;
+      return {
+        pots, wishes: mergeById(a.wishes, b.wishes, 'wish:'), events: mergeById(a.events, b.events, 'ev:'),
+        rates: useB ? b.rates : a.rates, ratesAt: Math.max(a.ratesAt, b.ratesAt), deleted
+      };
+    }
+
+    /* ---------- ذخیره‌سازی ---------- */
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); }
+      catch (e) { toast('ذخیره‌سازی روی این دستگاه ناموفق بود.'); }
+    }
+    function saveState() { persist(); renderAll(); scheduleSync(); }
+
+    async function hashPin(pin, salt) {
+      const data = new TextEncoder().encode(salt + ':' + pin);
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 5381; for (const b of data) h = ((h << 5) + h + b) | 0;
+      return 'f' + h;
+    }
+
+    async function loadState() {
+      let raw = null, legacy = false;
+      try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (!raw) {
+        try { raw = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'); legacy = !!raw; } catch (e) {}
+      }
+      if (raw && typeof raw === 'object') {
+        state = {
+          ...state, ...normSynced(raw),
+          activeUser: raw.activeUser === 'parya' ? 'parya' : 'amin',
+          cloud: { url: str(raw.cloud?.url, 300), room: str(raw.cloud?.room, 64) },
+          pinHash: /^[\w-]{1,64}$/.test(raw.pinHash || '') ? raw.pinHash : '',
+          pinSalt: str(raw.pinSalt, 40)
+        };
+        if (!state.pinHash && /^\d{4}$/.test(String(raw.pin || ''))) {
+          state.pinSalt = uid();
+          state.pinHash = await hashPin(String(raw.pin), state.pinSalt);
+        }
+        if (legacy) { persist(); try { localStorage.removeItem(OLD_KEY); } catch (e) {} }
+      } else {
+        seedDemo();
+      }
+
+      $('rateGold').value = state.rates.gold;
+      $('rateSilver').value = state.rates.silver;
+      $('rateUsd').value = state.rates.usd;
+      $('rateCoin').value = state.rates.coin;
+      $('fbUrl').value = state.cloud.url;
+      $('fbRoom').value = state.cloud.room;
+      if (cloudOn()) setSyncStatus(null);
+
+      if (state.pinHash) { $('pinScreen').classList.remove('hidden'); $('pinInput').focus(); }
+      else unlock();
+      switchTab('pots');
+      renderAll();
+      sync();
+    }
+
+    function seedDemo() {
+      const day = 86400000, now = Date.now();
+      state.pots = [
+        normPot({ id: 'demo-gold', title: 'پس‌انداز طلای مشترک', asset: 'gold', target: 20, icon: '👑', createdAt: now - 5 * day, updatedAt: now - 5 * day,
+          deposits: [{ id: 'dd1', user: 'amin', amount: 3.5, note: 'شروع پرقدرت', date: now - 3 * day }, { id: 'dd2', user: 'parya', amount: 2.5, note: 'سهم این ماه من', date: now - day }] }),
+        normPot({ id: 'demo-silver', title: 'صندوق نقره و آینده', asset: 'silver', target: 500, icon: '🥈', createdAt: now - 4 * day, updatedAt: now - 4 * day,
+          deposits: [{ id: 'dd3', user: 'amin', amount: 120, note: 'خرید اولیه نقره', date: now - 2 * day }] }),
+        normPot({ id: 'demo-trip', title: 'سفر دونفره به شمال', asset: 'toman', target: 18000000, icon: '🏞️', createdAt: now - 3 * day, updatedAt: now - 3 * day,
+          deposits: [{ id: 'dd4', user: 'parya', amount: 4500000, note: 'برای دریا و جنگل 🌲', date: now - day }] })
+      ].filter(Boolean);
+      state.wishes = [
+        normWish({ id: 'demo-w1', icon: '🏝️', title: 'سفر دونفره به کیش', cost: 25000000, aminOk: true, paryaOk: true, createdAt: now - 2 * day }),
+        normWish({ id: 'demo-w2', icon: '🚗', title: 'ماشین جدید', cost: 900000000, aminOk: true, paryaOk: false, createdAt: now - day })
+      ].filter(Boolean);
+      state.events = [normEvent({ id: 'demo-e1', title: 'واریز ماهانه به قلک طلا', icon: '💰', date: (() => { const j = d2j(todayJdn()); return isoOf(d2g(j2d(j.jy, j.jm, 5))); })(), repeat: 'monthly', createdAt: now - day })].filter(Boolean);
+    }
+
+    /* ---------- قفل ---------- */
+    let fails = 0, lockUntil = 0;
+    function unlock() {
+      $('pinScreen').classList.add('hidden');
+      document.body.classList.remove('locked');
+      $('pinInput').value = '';
+      renderAll();
+    }
+    function pinMsg(t) { const el = $('pinError'); el.textContent = t; el.classList.remove('hidden'); }
+    window.checkPin = async () => {
+      if (Date.now() < lockUntil) { pinMsg('تلاش‌های زیاد؛ چند ثانیه بعد دوباره امتحان کنید.'); return; }
+      const pin = normDigits($('pinInput').value);
+      const h = await hashPin(pin, state.pinSalt);
+      if (h === state.pinHash) { fails = 0; unlock(); return; }
+      fails++;
+      if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; pinMsg('۵ بار اشتباه؛ ۳۰ ثانیه صبر کنید.'); }
+      else pinMsg('رمز واردشده اشتباه است.');
+      $('pinInput').value = '';
+    };
+    window.savePin = async () => {
+      const v = normDigits($('newPinInput').value);
+      if (v === '') {
+        state.pinHash = ''; state.pinSalt = '';
+        persist(); toast('قفل امنیتی غیرفعال شد.');
+      } else if (/^\d{4}$/.test(v)) {
+        state.pinSalt = uid(); state.pinHash = await hashPin(v, state.pinSalt);
+        persist(); toast('قفل امنیتی فعال شد.');
+      } else { toast('رمز باید دقیقاً ۴ رقم باشد.'); return; }
+      $('newPinInput').value = '';
+    };
+
+    /* ---------- همگام‌سازی ابری ---------- */
+    let syncing = false, syncTimer = null;
+    const cloudOn = () => !!(state.cloud.url && state.cloud.room);
+    const endpoint = () => `${state.cloud.url.replace(/\/+$/, '')}/rooms/${encodeURIComponent(state.cloud.room)}.json`;
+
+    function setSyncStatus(ok) {
+      const dot = $('syncDot'), txt = $('syncStatus');
+      if (!cloudOn()) { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; txt.textContent = 'ذخیره محلی (آماده اتصال ابری)'; return; }
+      if (ok === null) { dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse'; txt.textContent = 'در حال اتصال...'; }
+      else if (ok) { dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'; txt.textContent = 'متصل و هم‌زمان (آنلاین)'; }
+      else { dot.className = 'w-2 h-2 rounded-full bg-rose-400'; txt.textContent = 'خطا در اتصال ابری (داده‌ها محلی ذخیره شد)'; }
+    }
+    function scheduleSync() {
+      if (!cloudOn()) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(sync, 500);
+    }
+    async function sync() {
+      if (!cloudOn() || syncing) return;
+      syncing = true;
+      try {
+        const res = await fetch(endpoint());
+        if (!res.ok) throw new Error('GET ' + res.status);
+        const remoteRaw = await res.json();
+        const before = signature();
+        if (remoteRaw) Object.assign(state, mergeSynced(getSynced(), normSynced(remoteRaw)));
+        if (signature() !== before) { persist(); renderAll(); }
+        const put = await fetch(endpoint(), { method: 'PUT', body: JSON.stringify({ ...getSynced(), updatedAt: Date.now() }) });
+        if (!put.ok) throw new Error('PUT ' + put.status);
+        setSyncStatus(true);
+      } catch (e) { setSyncStatus(false); }
+      finally { syncing = false; }
+    }
+    setInterval(() => { if (!document.hidden && !document.body.classList.contains('locked')) sync(); }, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAll(); sync(); } });
+
+    window.genRoom = () => {
+      const a = new Uint8Array(18); crypto.getRandomValues(a);
+      $('fbRoom').value = [...a].map(b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+    };
+    window.saveCloudConfig = () => {
+      const url = $('fbUrl').value.trim();
+      const room = $('fbRoom').value.trim();
+      let ok = false;
+      try { const u = new URL(url); ok = u.protocol === 'https:' && /(firebaseio\.com|firebasedatabase\.app)$/.test(u.hostname); } catch (e) {}
+      if (!ok) { toast('آدرس باید یک لینک https از Firebase باشد.'); return; }
+      if (!/^[A-Za-z0-9_-]{8,64}$/.test(room)) { toast('کد اتاق باید ۸ تا ۶۴ حرف انگلیسی/عدد باشد.'); return; }
+      state.cloud = { url, room };
+      persist(); setSyncStatus(null); sync();
+      toast('اتصال ابری ذخیره شد.');
+    };
+    window.disconnectCloud = () => {
+      state.cloud = { url: '', room: '' };
+      $('fbUrl').value = ''; $('fbRoom').value = '';
+      persist(); setSyncStatus(null); toast('اتصال ابری قطع شد؛ داده‌ها روی گوشی می‌مانند.');
+    };
+
+    /* ---------- رابط: کمکی‌ها ---------- */
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast'); t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 2600);
+    }
+    window.openModal = id => $(id).classList.remove('hidden');
+    window.closeModal = id => $(id).classList.add('hidden');
+    document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+      if (e.key === 'Enter' && e.target.id === 'pinInput') window.checkPin();
+    });
+    function askConfirm(text, fn) {
+      $('confirmText').textContent = text;
+      $('confirmYes').onclick = () => { closeModal('confirmModal'); fn(); };
+      openModal('confirmModal');
+    }
+    const tomb = key => { state.deleted[key] = Date.now(); };
+
+    function confetti() {
+      if (reduced) return;
+      const cols = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#06b6d4', '#fde047'];
+      for (let i = 0; i < 48; i++) {
+        const s = document.createElement('i');
+        s.className = 'confetti';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.background = cols[i % cols.length];
+        s.style.animationDelay = (Math.random() * .6) + 's';
+        s.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 4000);
+      }
+    }
+
+    const rafs = {}, shown = {};
+    function setMoney(id, value) {
+      const el = $(id), from = shown[id] ?? 0;
+      shown[id] = value;
+      cancelAnimationFrame(rafs[id]);
+      if (reduced || from === value) { el.textContent = fa(value) + ' تومان'; return; }
+      const t0 = performance.now(), dur = 700;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = fa(Math.round(from + (value - from) * (1 - Math.pow(1 - p, 3)))) + ' تومان';
+        if (p < 1) rafs[id] = requestAnimationFrame(step);
+      };
+      rafs[id] = requestAnimationFrame(step);
+    }
+
+    window.toggleActiveUser = () => {
+      state.activeUser = state.activeUser === 'amin' ? 'parya' : 'amin';
+      persist(); renderAll();
+    };
+    const NAV_ON = 'flex flex-col items-center gap-0.5 text-[11px] font-bold text-indigo-300 bg-indigo-500/15 px-3.5 py-1 rounded-2xl';
+    const NAV_OFF = 'flex flex-col items-center gap-0.5 text-[11px] text-slate-400 px-3.5 py-1';
+    window.switchTab = tab => {
+      currentTab = tab;
+      ['pots', 'wishlist', 'events', 'insights', 'settings'].forEach(t => {
+        $(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        $(`nav-${t}`).className = t === tab ? NAV_ON : NAV_OFF;
+      });
+      if (tab === 'insights') renderChart();
+      window.scrollTo({ top: 0 });
+    };
+
+    /* ---------- رندر ---------- */
+    const potCurrent = pot => pot.deposits.reduce((s, d) => s + d.amount, 0);
+    const potPct = pot => pot.target > 0 ? Math.min(100, Math.round((potCurrent(pot) / pot.target) * 100)) : 0;
+    const empty = (emoji, text) => `<div class="text-center py-10"><div class="text-5xl float mb-3">${emoji}</div><p class="text-xs text-slate-400">${text}</p></div>`;
+
+    function renderAll() {
+      const isAmin = state.activeUser === 'amin';
+      $('activeUserAvatar').innerHTML = avatar(state.activeUser, 'w-8 h-8');
+      $('activeUserName').textContent = isAmin ? 'امین' : 'پریا';
+      $('summaryUser1Avatar').innerHTML = avatar('amin', 'w-9 h-9');
+      $('summaryUser2Avatar').innerHTML = avatar('parya', 'w-9 h-9');
+      $('depositUserAvatar').innerHTML = avatar(state.activeUser, 'w-6 h-6');
+      $('potsCountBadge').textContent = `${fa(state.pots.length)} قلک`;
+
+      let total = 0, aminT = 0, paryaT = 0;
+      assetTotals = { toman: 0, gold: 0, silver: 0, usd: 0, coin: 0 };
+      const allDeposits = [];
+      const C = 2 * Math.PI * 24;
+
+      const potsHtml = state.pots.map(pot => {
+        const meta = ASSET_META[pot.asset];
+        const rate = state.rates[pot.asset] || 1;
+        let cur = 0, aShare = 0, pShare = 0;
+        pot.deposits.forEach(d => {
+          cur += d.amount;
+          if (d.user === 'amin') aShare += d.amount; else pShare += d.amount;
+          allDeposits.push({ ...d, potId: pot.id, potTitle: pot.title, potIcon: pot.icon, unit: meta.unit });
+        });
+        const potToman = cur * rate;
+        total += potToman; aminT += aShare * rate; paryaT += pShare * rate;
+        assetTotals[pot.asset] += potToman;
+
+        const pct = pot.target > 0 ? Math.min(100, Math.round((cur / pot.target) * 100)) : 0;
+        const done = pct >= 100;
+        const last = pot.deposits.length ? pot.deposits[pot.deposits.length - 1].note : '';
+        const aPct = cur > 0 ? Math.round((aShare / cur) * 100) : 0;
+        const ringColor = done ? '#34d399' : '#818cf8';
+        return `
+          <div class="glass-card rounded-3xl overflow-hidden card-in">
+            <div class="relative h-24">
+              ${sceneFor(pot.asset, pot.title, 'toman')}
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 end-3 px-2.5 py-0.5 rounded-lg text-[10px] font-bold text-white bg-black/40 backdrop-blur">${esc(meta.label)}</span>
+              ${done ? '<span class="absolute top-2.5 start-3 px-2.5 py-0.5 rounded-lg text-[10px] font-bold text-emerald-950 bg-emerald-300">🎉 هدف کامل شد</span>' : ''}
+              <div class="absolute -bottom-5 start-4 w-12 h-12 rounded-2xl bg-slate-900 border border-white/15 flex items-center justify-center text-2xl shadow-lg">${esc(pot.icon)}</div>
+            </div>
+            <div class="p-4 pt-7 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h4 class="font-bold text-sm truncate">${esc(pot.title)}</h4>
+                  <div class="text-[11px] text-slate-400 mt-0.5">≈ ${fa(Math.round(potToman))} تومان</div>
+                  <div class="text-xs font-bold text-slate-200 mt-1.5">${fa(cur)} از ${fa(pot.target)} ${esc(meta.unit)}</div>
+                </div>
+                <div class="relative w-16 h-16 shrink-0" aria-label="${fa(pct)} درصد">
+                  <svg viewBox="0 0 60 60" class="w-16 h-16 -rotate-90" aria-hidden="true">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="#1e293b" stroke-width="6"/>
+                    <circle class="ring-prog" cx="30" cy="30" r="24" fill="none" stroke="${ringColor}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center text-[11px] font-extrabold" style="color:${ringColor}">${fa(pct)}٪</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="h-2 rounded-full overflow-hidden flex bg-slate-800">
+                  ${cur > 0 ? `<div class="bg-indigo-400" style="width:${aPct}%"></div><div class="bg-pink-400" style="width:${100 - aPct}%"></div>` : ''}
+                </div>
+                <div class="flex justify-between items-center text-[11px] text-slate-400 mt-2">
+                  <span class="flex items-center gap-1.5">${avatar('amin', 'w-5 h-5')} امین: ${fa(aShare)} ${esc(meta.unit)}</span>
+                  <span class="flex items-center gap-1.5">${avatar('parya', 'w-5 h-5')} پریا: ${fa(pShare)} ${esc(meta.unit)}</span>
+                </div>
+              </div>
+
+              ${last ? `<div class="text-[11px] text-indigo-200/90 bg-indigo-950/50 px-3 py-1.5 rounded-xl">💬 «${esc(last)}»</div>` : ''}
+
+              <div class="flex gap-2">
+                <button data-act="deposit" data-id="${esc(pot.id)}" class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-500 hover:opacity-90 text-xs font-bold shadow">+ واریز به این قلک</button>
+                <button data-act="editPot" data-id="${esc(pot.id)}" aria-label="ویرایش قلک" class="w-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">✏️</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      $('potsList').innerHTML = potsHtml || empty('🐷', 'هنوز قلکی نساخته‌اید. با «قلک جدید» شروع کنید.');
+
+      setMoney('totalWealthToman', Math.round(total));
+      setMoney('summaryUser1Val', Math.round(aminT));
+      setMoney('summaryUser2Val', Math.round(paryaT));
+      const share = aminT + paryaT > 0 ? Math.round((aminT / (aminT + paryaT)) * 100) : 50;
+      $('splitA').style.width = share + '%';
+
+      renderAchievements(total, allDeposits);
+      renderHistory(allDeposits);
+      renderChart();
+
+      const wishesHtml = state.wishes.map(w => {
+        const both = w.aminOk && w.paryaOk;
+        return `
+          <div class="glass-card rounded-3xl overflow-hidden card-in flex">
+            <div class="w-20 shrink-0 flex items-center justify-center text-3xl bg-gradient-to-br from-pink-500/30 via-rose-500/15 to-transparent border-e border-white/5" aria-hidden="true">${esc(w.icon)}</div>
+            <div class="flex-1 min-w-0 p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-bold text-sm">${esc(w.title)}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">تخمین: ${fa(w.cost)} تومان</p>
+                ${both ? '<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">تایید دوتایی ✓</span>' : ''}
+                <div class="flex gap-1.5 mt-2">
+                  <button data-act="vote" data-id="${esc(w.id)}" data-who="amin" class="flex items-center gap-1 ps-1 pe-2.5 py-1 rounded-lg text-[10px] ${w.aminOk ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}">${avatar('amin', 'w-4 h-4')} امین ${w.aminOk ? '✓' : ''}</button>
+                  <button data-act="vote" data-id="${esc(w.id)}" data-who="parya" class="flex items-center gap-1 ps-1 pe-2.5 py-1 rounded-lg text-[10px] ${w.paryaOk ? 'bg-pink-600 text-white' : 'bg-slate-800 text-slate-400'}">${avatar('parya', 'w-4 h-4')} پریا ${w.paryaOk ? '✓' : ''}</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0 items-center">
+                <button data-act="toPot" data-id="${esc(w.id)}" class="px-2.5 py-2 rounded-xl text-[11px] font-bold ${both ? 'bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200' : 'bg-slate-800 text-slate-500'}">تبدیل به قلک</button>
+                <div class="flex gap-3"><button data-act="editWish" data-id="${esc(w.id)}" class="text-slate-400 hover:text-indigo-300 text-[11px]">ویرایش</button><button data-act="delWish" data-id="${esc(w.id)}" class="text-slate-500 hover:text-rose-400 text-[11px]">حذف</button></div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      $('wishList').innerHTML = wishesHtml || empty('✨', 'هنوز آرزویی ثبت نشده است.');
+
+      const todayN = todayJdn();
+      const evInfo = state.events.map(ev => ({ ev, n: nextOcc(ev) }));
+      const evRank = ({ ev, n }) => n === null ? 1 : (ev.repeat === 'none' && n < todayN ? 2 : 0);
+      evInfo.sort((a, b) => evRank(a) - evRank(b) || ((a.n ?? 0) - (b.n ?? 0)) || (a.ev.createdAt - b.ev.createdAt));
+      const eventsHtml = evInfo.map(({ ev, n }) => {
+        const past = n !== null && ev.repeat === 'none' && n < todayN;
+        const repeating = n !== null && ev.repeat !== 'none';
+        const badge = n === null ? '' : past
+          ? '<span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-700/60 text-slate-400">گذشته</span>'
+          : `<span class="px-2 py-1 rounded-lg text-[10px] font-bold ${n - todayN <= 1 ? 'bg-amber-400/20 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'}">${daysLabel(n - todayN)}</span>`;
+        const when = n === null ? esc(ev.legacy || 'بدون تاریخ') : fmtJdn(n);
+        return `
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 card-in ${past ? 'opacity-60' : ''}">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border border-emerald-400/20 flex items-center justify-center text-2xl" aria-hidden="true">${esc(ev.icon)}</span>
+            <div class="min-w-0">
+              <h4 class="font-bold text-sm break-words">${esc(ev.title)}</h4>
+              <p class="text-xs text-emerald-400 mt-0.5">${repeating ? 'نوبت بعد: ' : ''}${when}</p>
+              ${repeating ? `<p class="text-[11px] text-slate-400 mt-1">🔁 ${esc(repeatText(ev))}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-2 shrink-0">
+            ${badge}
+            <div class="flex gap-3 text-xs">
+              <button data-act="editEvent" data-id="${esc(ev.id)}" class="text-slate-400 hover:text-indigo-300">ویرایش</button>
+              <button data-act="delEvent" data-id="${esc(ev.id)}" class="text-slate-500 hover:text-rose-400">حذف</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      $('eventsList').innerHTML = eventsHtml || empty('📅', 'یادآوری ثبت نشده است.');
+    }
+
+    function renderChart() {
+      if (currentTab !== 'insights' || typeof Chart === 'undefined') return;
+      const labels = [], values = [], colors = [];
+      Object.keys(ASSET_META).forEach(k => {
+        if ((assetTotals[k] || 0) > 0) { labels.push(ASSET_META[k].label); values.push(Math.round(assetTotals[k])); colors.push(ASSET_META[k].color); }
+      });
+      const data = { labels: labels.length ? labels : ['بدون دارایی'], datasets: [{ data: values.length ? values : [1], backgroundColor: colors.length ? colors : ['#334155'], borderWidth: 0, hoverOffset: 8 }] };
+      if (!chartInstance) {
+        chartInstance = new Chart($('assetChart'), {
+          type: 'doughnut', data,
+          options: { responsive: true, maintainAspectRatio: false, cutout: '62%',
+            plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Vazirmatn', size: 11 } } } } }
+        });
+      } else {
+        chartInstance.data = data;
+        chartInstance.update();
+      }
+    }
+
+    function renderAchievements(total, deposits) {
+      const a = deposits.filter(d => d.user === 'amin').length;
+      const p = deposits.filter(d => d.user === 'parya').length;
+      const badges = [
+        { title: 'شروع تیمی', desc: 'هر دو نفر واریز داشته‌اند', ok: a > 0 && p > 0, icon: '🤝' },
+        { title: 'کلکسیونر دارایی', desc: 'حداقل ۲ قلک فعال دارید', ok: state.pots.length >= 2, icon: '💎' },
+        { title: 'پشتکار بالا', desc: 'ثبت ۵ واریز یا بیشتر', ok: deposits.length >= 5, icon: '🔥' },
+        { title: 'صندوق قدرتمند', desc: 'ارزش کل بیش از ۵۰ میلیون', ok: total >= 50000000, icon: '👑' },
+        { title: 'هدف‌گیر', desc: 'یک قلک را کامل کرده‌اید', ok: state.pots.some(x => potPct(x) >= 100), icon: '🎯' },
+        { title: 'رؤیاپرداز', desc: 'یک آرزو تایید دوتایی شده', ok: state.wishes.some(w => w.aminOk && w.paryaOk), icon: '🌈' }
+      ];
+      $('achievementsList').innerHTML = badges.map(b => `
+        <div class="p-3 rounded-2xl border text-center ${b.ok ? 'bg-gradient-to-br from-amber-500/20 to-pink-500/10 border-amber-400/30 text-slate-100' : 'bg-slate-900/60 border-white/5 text-slate-500'}">
+          <div class="text-3xl mb-1 ${b.ok ? 'float' : 'grayscale opacity-40'}">${b.icon}</div>
+          <div class="font-bold text-xs">${b.title}</div>
+          <div class="text-[10px] mt-0.5">${b.desc}</div>
+        </div>`).join('');
+    }
+
+    function renderHistory(deposits) {
+      const sorted = [...deposits].sort((x, y) => (y.date || 0) - (x.date || 0));
+      if (!sorted.length) { $('historyList').innerHTML = '<p class="text-xs text-slate-500 text-center py-4">هنوز واریزی ثبت نشده است.</p>'; return; }
+      $('historyList').innerHTML = sorted.map(d => {
+        const dt = d.date ? new Date(d.date).toLocaleDateString('fa-IR') : '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-900/70 border border-white/5 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${avatar(d.user, 'w-8 h-8')}
+              <div class="min-w-0">
+                <div class="font-bold truncate">${esc(d.potIcon)} ${esc(d.potTitle)}</div>
+                ${d.note ? `<div class="text-[11px] text-indigo-300/80 mt-0.5 truncate">«${esc(d.note)}»</div>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-left">
+                <div class="font-extrabold text-emerald-400">+${fa(d.amount)} ${esc(d.unit)}</div>
+                <div class="text-[10px] text-slate-500">${dt}</div>
+              </div>
+              <button data-act="delDep" data-id="${esc(d.id)}" aria-label="حذف واریز" class="text-slate-500 hover:text-rose-400">🗑</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------- رویدادها ---------- */
+    const actions = {
+      deposit: ({ id }) => openDeposit(id),
+      editPot: ({ id }) => openEditPot(id),
+      vote: ({ id, who }) => toggleWishVote(id, who),
+      toPot: ({ id }) => convertWishToPot(id),
+      editWish: ({ id }) => openWishModal(id),
+      editEvent: ({ id }) => openEventModal(id),
+      evQuick: ({ k }) => {
+        const n0 = todayJdn(); let n = n0;
+        if (k === 'tomorrow') n = n0 + 1;
+        else if (k === 'week') n = n0 + 7;
+        else if (k === 'month') {
+          const j = d2j(n0); let jy = j.jy, jm = j.jm + 1;
+          if (jm > 12) { jm = 1; jy++; }
+          n = j2d(jy, jm, Math.min(j.jd, jMonthLen(jy, jm)));
+        }
+        const j = d2j(n); setEvDate(j.jy, j.jm, j.jd);
+      },
+      evRepeat: ({ v }) => { if (REPEATS[v]) { evRepeat = v; updateRepeatHint(); } },
+      delWish: ({ id }) => askConfirm('این آرزو حذف شود؟', () => { state.wishes = state.wishes.filter(w => w.id !== id); tomb('wish:' + id); saveState(); }),
+      delEvent: ({ id }) => askConfirm('این یادآور حذف شود؟', () => { state.events = state.events.filter(e => e.id !== id); tomb('ev:' + id); saveState(); }),
+      delDep: ({ id }) => askConfirm('این واریز حذف شود؟', () => {
+        state.pots.forEach(p => { p.deposits = p.deposits.filter(d => d.id !== id); });
+        tomb('dep:' + id); saveState();
+      })
+    };
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]');
+      if (el && actions[el.dataset.act]) actions[el.dataset.act](el.dataset);
+    });
+
+    /* ---------- عملیات ---------- */
+    window.createPot = () => {
+      const title = $('potTitle').value.trim();
+      const target = num($('potTarget').value);
+      if (!title) return toast('نام هدف را وارد کنید.');
+      if (!(target > 0)) return toast('مقدار هدف باید عددی بزرگ‌تر از صفر باشد.');
+      const now = Date.now();
+      state.pots.push(normPot({ id: uid(), title, asset: $('potAsset').value, target, icon: $('potIcon').value || '🎯', createdAt: now, updatedAt: now, deposits: [] }));
+      $('potTitle').value = ''; $('potTarget').value = ''; $('potIcon').value = '🎯';
+      closeModal('newPotModal'); saveState();
+    };
+
+    function openEditPot(id) {
+      const pot = state.pots.find(p => p.id === id); if (!pot) return;
+      editingPotId = id;
+      $('editPotTitle').value = pot.title; $('editPotTarget').value = pot.target; $('editPotIcon').value = pot.icon;
+      openModal('editPotModal');
+    }
+    window.saveEditPot = () => {
+      const pot = state.pots.find(p => p.id === editingPotId); if (!pot) return;
+      const title = $('editPotTitle').value.trim(), target = num($('editPotTarget').value);
+      if (!title) return toast('نام هدف را وارد کنید.');
+      if (!(target > 0)) return toast('مقدار هدف نامعتبر است.');
+      pot.title = str(title, 60); pot.target = target;
+      pot.icon = str(Array.from($('editPotIcon').value || '🎯').slice(0, 2).join(''), 8) || '🎯';
+      pot.updatedAt = Date.now();
+      closeModal('editPotModal'); saveState();
+    };
+    window.deleteEditedPot = () => {
+      const id = editingPotId;
+      closeModal('editPotModal');
+      askConfirm('قلک با همه واریزهایش حذف شود؟ این کار برگشت‌پذیر نیست.', () => {
+        state.pots = state.pots.filter(p => p.id !== id); tomb('pot:' + id); saveState();
+      });
+    };
+
+    function openDeposit(id) {
+      const pot = state.pots.find(p => p.id === id); if (!pot) return;
+      selectedPotId = id;
+      $('depositPotTitle').textContent = `واریز به: ${pot.title}`;
+      $('depositUserLabel').textContent = state.activeUser === 'amin' ? 'امین' : 'پریا';
+      $('depositUserAvatar').innerHTML = avatar(state.activeUser, 'w-6 h-6');
+      $('depositAmount').value = ''; $('depositNote').value = '';
+      openModal('depositModal');
+    }
+    window.submitDeposit = () => {
+      const amount = num($('depositAmount').value);
+      if (!(amount > 0)) return toast('مقدار واریز باید عددی بزرگ‌تر از صفر باشد.');
+      const pot = state.pots.find(p => p.id === selectedPotId); if (!pot) return;
+      const before = potPct(pot);
+      pot.deposits.push({ id: uid(), user: state.activeUser, amount, note: str($('depositNote').value.trim(), 120), date: Date.now() });
+      pot.updatedAt = Date.now();
+      closeModal('depositModal'); saveState();
+      if (before < 100 && potPct(pot) >= 100) { confetti(); toast('تبریک! به هدف رسیدید 🎉'); }
+      else toast('واریز ثبت شد ✓');
+    };
+
+    let editingWishId = null;
+    window.openWishModal = id => {
+      const w = id ? state.wishes.find(x => x.id === id) : null;
+      editingWishId = w ? w.id : null;
+      $('wishModalTitle').textContent = w ? 'ویرایش آرزو ✏️' : 'ثبت آرزوی جدید ✨';
+      $('wishSaveBtn').textContent = w ? 'ذخیره تغییرات' : 'افزودن به لیست';
+      $('wishIcon').value = w ? w.icon : '';
+      $('wishTitle').value = w ? w.title : '';
+      $('wishCost').value = w ? w.cost : '';
+      openModal('newWishModal');
+    };
+    window.saveWish = () => {
+      const title = $('wishTitle').value.trim(), cost = num($('wishCost').value);
+      if (!title) return toast('عنوان آرزو را وارد کنید.');
+      if (!(cost > 0)) return toast('هزینه باید عددی بزرگ‌تر از صفر باشد.');
+      const icon = takeEmoji($('wishIcon').value, '✨'), now = Date.now();
+      const ex = editingWishId && state.wishes.find(x => x.id === editingWishId);
+      if (ex) { ex.title = str(title, 80); ex.cost = cost; ex.icon = icon; ex.updatedAt = now; }
+      else state.wishes.push(normWish({ id: uid(), title, cost, icon, aminOk: state.activeUser === 'amin', paryaOk: state.activeUser === 'parya', createdAt: now, updatedAt: now }));
+      editingWishId = null;
+      closeModal('newWishModal'); saveState();
+    };
+    function toggleWishVote(id, who) {
+      if (who !== state.activeUser) return toast('هر نفر فقط تایید خودش را تغییر می‌دهد (کاربر فعال را عوض کنید).');
+      const w = state.wishes.find(x => x.id === id); if (!w) return;
+      if (who === 'amin') w.aminOk = !w.aminOk; else w.paryaOk = !w.paryaOk;
+      w.updatedAt = Date.now(); saveState();
+    }
+    function convertWishToPot(id) {
+      const w = state.wishes.find(x => x.id === id); if (!w) return;
+      if (!(w.aminOk && w.paryaOk)) return toast('برای تبدیل به قلک، هر دو نفر باید تایید کنند.');
+      const now = Date.now();
+      state.pots.push(normPot({ id: uid(), title: w.title, asset: 'toman', target: w.cost || 1, icon: w.icon || '✨', createdAt: now, updatedAt: now, deposits: [] }));
+      state.wishes = state.wishes.filter(x => x.id !== id); tomb('wish:' + id);
+      saveState(); switchTab('pots'); toast('قلک جدید ساخته شد ✨');
+    }
+
+    /* ---------- یادآور: تاریخ شمسی و تکرار، دو بخش جدا ---------- */
+    let editingEventId = null, evRepeat = 'none';
+    function fillSelect(sel, items, value) {
+      sel.innerHTML = items.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+      sel.value = String(value);
+    }
+    function fillEvDays(want) {
+      const len = jMonthLen(+$('evYear').value, +$('evMonth').value);
+      const cur = Math.min(want ?? (+$('evDay').value || 1), len);
+      const days = []; for (let d = 1; d <= len; d++) days.push([d, faD(d)]);
+      fillSelect($('evDay'), days, cur);
+    }
+    function setEvDate(jy, jm, jd) {
+      const thisY = d2j(todayJdn()).jy, years = [];
+      for (let y = Math.min(thisY - 1, jy); y <= Math.max(thisY + 10, jy); y++) years.push([y, faD(y)]);
+      fillSelect($('evYear'), years, jy);
+      fillSelect($('evMonth'), J_MONTHS.map((n, i) => [i + 1, n]), jm);
+      fillEvDays(jd);
+      updateEvPreview();
+    }
+    const evJdn = () => j2d(+$('evYear').value, +$('evMonth').value, +$('evDay').value);
+    function updateEvPreview() {
+      const n = evJdn(), diff = n - todayJdn();
+      $('evPreviewDate').textContent = fmtJdn(n);
+      $('evPreviewRel').textContent = diff >= 0 ? daysLabel(diff) : `${faD(-diff)} روز پیش`;
+      updateRepeatHint();
+    }
+    function updateRepeatHint() {
+      const n = evJdn(), j = d2j(n), wd = WEEKDAYS[weekdayOf(n)];
+      const hints = {
+        none: 'فقط یک بار، در همین تاریخ.',
+        daily: 'هر روز، از تاریخ بالا به بعد.',
+        weekly: `هر ${wd}، از تاریخ بالا به بعد.`,
+        monthly: `هر ماه شمسی، روز ${faD(j.jd)}ام` + (j.jd > 29 ? ' (در ماه‌های کوتاه‌تر، آخرین روز ماه)' : '') + '.',
+        yearly: `هر سال، ${faD(j.jd)} ${J_MONTHS[j.jm - 1]}` + (j.jm === 12 && j.jd === 30 ? ' (در سال غیرکبیسه، ۲۹ اسفند)' : '') + '.'
+      };
+      $('evRepeatHint').textContent = hints[evRepeat];
+      document.querySelectorAll('#evRepeatChips .pill').forEach(b => b.classList.toggle('on', b.dataset.v === evRepeat));
+    }
+    ['evYear', 'evMonth'].forEach(id => $(id).addEventListener('change', () => { fillEvDays(); updateEvPreview(); }));
+    $('evDay').addEventListener('change', updateEvPreview);
+
+    window.openEventModal = id => {
+      const ev = id ? state.events.find(e => e.id === id) : null;
+      editingEventId = ev ? ev.id : null;
+      $('eventModalTitle').textContent = ev ? 'ویرایش یادآور ✏️' : 'ثبت یادآور یا مناسبت 📅';
+      $('eventSaveBtn').textContent = ev ? 'ذخیره تغییرات' : 'ثبت یادآور';
+      $('eventTitle').value = ev ? ev.title : '';
+      $('eventIcon').value = ev ? ev.icon : '';
+      evRepeat = ev ? ev.repeat : 'none';
+      const s = (ev && parseIso(ev.date)) || todayG(), j = d2j(g2d(s.gy, s.gm, s.gd));
+      setEvDate(j.jy, j.jm, j.jd);
+      const hint = $('eventLegacyHint');
+      if (ev && ev.legacy) { hint.textContent = `زمان قبلی این یادآور: «${ev.legacy}». حالا تاریخ و تکرار را جدا انتخاب کنید.`; hint.classList.remove('hidden'); }
+      else hint.classList.add('hidden');
+      openModal('newEventModal');
+    };
+    window.saveEvent = () => {
+      const title = $('eventTitle').value.trim();
+      if (!title) return toast('عنوان یادآور را وارد کنید.');
+      const now = Date.now();
+      const data = { title: str(title, 80), icon: takeEmoji($('eventIcon').value, '🔔'), date: isoOf(d2g(evJdn())), repeat: evRepeat, legacy: '' };
+      const ex = editingEventId && state.events.find(e => e.id === editingEventId);
+      if (ex) Object.assign(ex, data, { updatedAt: now });
+      else state.events.push(normEvent({ id: uid(), ...data, createdAt: now, updatedAt: now }));
+      editingEventId = null;
+      closeModal('newEventModal'); saveState(); toast('یادآور ذخیره شد ✓');
+    };
+
+    window.saveRates = () => {
+      const g = num($('rateGold').value), s = num($('rateSilver').value), u = num($('rateUsd').value), c = num($('rateCoin').value);
+      if (![g, s, u, c].every(v => v > 0)) return toast('همه نرخ‌ها باید عددی بزرگ‌تر از صفر باشند.');
+      state.rates = { toman: 1, gold: g, silver: s, usd: u, coin: c };
+      state.ratesAt = Date.now();
+      saveState(); toast('نرخ‌ها ذخیره و اعمال شد ✓');
+    };
+
+    /* ---------- بکاپ ---------- */
+    window.exportBackup = () => {
+      const data = { app: 'amin-parya', version: 2, ...getSynced() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'amin-parya-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    window.importBackup = e => {
+      const file = e.target.files[0]; e.target.value = '';
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) return toast('فایل بکاپ بیش از حد بزرگ است.');
+      const reader = new FileReader();
+      reader.onload = ev => {
+        let parsed;
+        try { parsed = JSON.parse(ev.target.result); } catch (err) { return toast('فایل بکاپ معتبر نیست.'); }
+        if (!parsed || typeof parsed !== 'object' || !('pots' in parsed)) return toast('این فایل، بکاپ قلک نیست.');
+        const clean = normSynced(parsed);
+        askConfirm(`${fa(clean.pots.length)} قلک و ${fa(clean.wishes.length)} آرزو بازیابی شود؟ اطلاعات فعلی با آن ادغام می‌شود.`, () => {
+          Object.assign(state, mergeSynced(getSynced(), clean));
+          saveState(); toast('اطلاعات بازیابی شد ✓');
+        });
+      };
+      reader.onerror = () => toast('خواندن فایل ناموفق بود.');
+      reader.readAsText(file);
+    };
+
+    loadState();
+  })();
+  </script>
+</body>
+</html>
